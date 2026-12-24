@@ -1,0 +1,29 @@
+identity:
+  author: allius
+  name: allius
+  label:
+    en_US: Allius PII Redaction
+  description:
+    en_US: Hide names, emails, phone, card and ID numbers before an AI model sees them, then put the real values back in the reply.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - utilities
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Allius API key
+    placeholder:
+      en_US: Starts with sai_
+    help:
+      en_US: Create a key at allius.app/console. The free plan includes 50,000 requests a month.
+    url: https://allius.app/console
+tools:
+  - tools/redact.yaml
+  - tools/restore.yaml
+extra:
+  python:
+    source: provider/allius.py

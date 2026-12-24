@@ -1,0 +1,97 @@
+identity:
+  name: redact
+  author: allius
+  label:
+    en_US: Redact
+description:
+  human:
+    en_US: Swap names, emails, phone, card and ID numbers for realistic stand-ins before the text goes to a model. Keep the map to restore the reply.
+  llm: >-
+    Hides personal details in text before it is sent to an AI model. Returns redacted_text, with each name, email, phone,
+    card or ID number replaced by a realistic stand-in, and map_json, which the restore tool uses to put the real values
+    back into the model's reply. Send only redacted_text to the model.
+parameters:
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Text
+    human_description:
+      en_US: The text to send to the model, with its personal details still in it.
+    llm_description: The text to redact.
+  - name: mode
+    type: select
+    required: false
+    default: general
+    form: form
+    options:
+      - value: general
+        label:
+          en_US: General
+      - value: medical
+        label:
+          en_US: Medical (also hides medical details)
+      - value: legal
+        label:
+          en_US: Legal (also hides organisations, fails when unsure)
+      - value: finance
+        label:
+          en_US: Finance (also hides organisations, fails when unsure)
+    label:
+      en_US: Mode
+    human_description:
+      en_US: What kind of text this is.
+  - name: organisations
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Hide organisations
+    human_description:
+      en_US: Hide company and organisation names too.
+  - name: strict
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Strict
+    human_description:
+      en_US: Fail instead of going ahead when Allius cannot decide whether a word is a name.
+  - name: allow
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Keep as written
+    human_description:
+      en_US: Terms to leave alone, separated by commas, such as your company's support address.
+  - name: map
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Earlier map
+    human_description:
+      en_US: The map_json of an earlier Redact in the same conversation, so each person keeps the same stand-in.
+    llm_description: The map_json from an earlier redact call in this conversation, if there was one.
+extra:
+  python:
+    source: tools/redact.py
+output_schema:
+  type: object
+  properties:
+    redacted_text:
+      type: string
+      description: The text with stand-ins in place. Send this to the model.
+    map:
+      type: object
+      description: Stand-in to real value
+    map_json:
+      type: string
+      description: The same map as JSON text, for the Restore tool
+    redacted_count:
+      type: number
+      description: How many details were replaced

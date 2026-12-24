@@ -1,0 +1,39 @@
+identity:
+  name: restore
+  author: allius
+  label:
+    en_US: Restore
+description:
+  human:
+    en_US: Put the real names, emails and numbers back into the model's reply. Runs inside Dify and sends nothing anywhere.
+  llm: >-
+    Puts the real values back into a reply written with stand-ins, using the map_json returned by the redact tool. Runs
+    locally and makes no network call.
+parameters:
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Reply
+    human_description:
+      en_US: The model's reply, written with the stand-ins.
+    llm_description: The reply that contains stand-ins.
+  - name: map
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Map
+    human_description:
+      en_US: The map_json output of the Redact tool.
+    llm_description: The map_json returned by the redact tool.
+extra:
+  python:
+    source: tools/restore.py
+output_schema:
+  type: object
+  properties:
+    restored_text:
+      type: string
+      description: The reply with the real values back in

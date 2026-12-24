@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+author: allius
+name: allius
+label:
+  en_US: Allius PII Redaction
+description:
+  en_US: Hide names, emails, phone, card and ID numbers before an AI model sees them, then put the real values back in the reply. Realistic stand-ins keep the answer readable.
+icon: icon.svg
+icon_dark: icon-dark.svg
+tags:
+  - utilities
+  - productivity
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/allius.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: "2026-12-24T12:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/secureaione-jpg/dify-plugin-allius
+contact: support@secureai.one
+network:
+  domains:
+    - allius.app
+verified: false
